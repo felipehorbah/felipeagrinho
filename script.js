@@ -1,27 +1,45 @@
-
-const botao = document.getElementById("btnSaibaMais");
-
-botao.addEventListener("click", () => {
-    document
-        .getElementById("sobre")
-        .scrollIntoView({
-            behavior: "smooth"
-        });
-});
-
-const formulario = document.getElementById("formContato");
+const formulario = document.getElementById("formulario");
 const resultado = document.getElementById("resultado");
 
-formulario.addEventListener("submit", (evento) => {
+formulario.addEventListener("submit", (event) => {
 
-    evento.preventDefault();
+  event.preventDefault();
 
-    const nome = document.getElementById("nome").value;
+  const pesoInicial =
+    Number(document.getElementById("pesoInicial").value);
 
-    resultado.textContent =
-        `Obrigado pelo contato, ${nome}! Sua mensagem foi enviada com sucesso.`;
+  const pesoAtual =
+    Number(document.getElementById("pesoAtual").value);
 
-    resultado.style.color = "green";
+  const dias =
+    Number(document.getElementById("dias").value);
 
-    formulario.reset();
+  const precoArroba =
+    Number(document.getElementById("precoKg").value);
+
+  const ganhoPeso = pesoAtual - pesoInicial;
+
+  const gmd = ganhoPeso / dias;
+
+  const arrobas = pesoAtual / 15;
+
+  const valorAnimal = arrobas * precoArroba;
+
+  resultado.style.display = "block";
+
+  resultado.innerHTML = `
+    <h2>Resultado</h2>
+
+    <p><strong>Ganho Total:</strong>
+    ${ganhoPeso.toFixed(2)} kg</p>
+
+    <p><strong>GMD:</strong>
+    ${gmd.toFixed(2)} kg/dia</p>
+
+    <p><strong>Arrobas:</strong>
+    ${arrobas.toFixed(2)} @</p>
+
+    <p><strong>Valor Estimado:</strong>
+    R$ ${valorAnimal.toFixed(2)}</p>
+  `;
 });

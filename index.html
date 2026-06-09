@@ -1,98 +1,42 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechFuture</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Pecuária Pro</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header class="header">
-        <h1>TechFuture</h1>
-        <nav>
-            <ul>
-                <li><a href="#sobre">Sobre</a></li>
-                <li><a href="#servicos">Serviços</a></li>
-                <li><a href="#contato">Contato</a></li>
-            </ul>
-        </nav>
-    </header>
+  <main class="container">
 
-    <main>
+    <h1>🐂 Calculadora Pecuária Pro</h1>
 
-        <section class="hero">
-            <h2>Transformando ideias em soluções digitais</h2>
-            <p>Desenvolvimento web moderno e responsivo.</p>
-            <button id="btnSaibaMais">Saiba Mais</button>
-        </section>
+    <form id="formulario">
 
-        <section id="sobre" class="card">
-            <h2>Sobre Nós</h2>
-            <p>
-                Somos uma equipe especializada em desenvolvimento Front-End,
-                criando experiências digitais acessíveis e modernas.
-            </p>
-        </section>
+      <label for="pesoInicial">Peso Inicial (kg)</label>
+      <input type="number" id="pesoInicial" required>
 
-        <section id="servicos">
-            <h2>Nossos Serviços</h2>
+      <label for="pesoAtual">Peso Atual (kg)</label>
+      <input type="number" id="pesoAtual" required>
 
-            <div class="cards">
-                <article class="card">
-                    <h3>Web Design</h3>
-                    <p>Interfaces bonitas e intuitivas.</p>
-                </article>
+      <label for="dias">Dias de Manejo</label>
+      <input type="number" id="dias" required>
 
-                <article class="card">
-                    <h3>Sites Responsivos</h3>
-                    <p>Compatíveis com celular, tablet e desktop.</p>
-                </article>
+      <label for="precoKg">Preço da Arroba (R$)</label>
+      <input type="number" id="precoKg" required>
 
-                <article class="card">
-                    <h3>Otimização</h3>
-                    <p>Melhor desempenho e acessibilidade.</p>
-                </article>
-            </div>
-        </section>
+      <button type="submit">
+        Calcular
+      </button>
 
-        <section id="contato" class="card">
-            <h2>Contato</h2>
+    </form>
 
-            <form id="formContato">
-                <input
-                    type="text"
-                    id="nome"
-                    placeholder="Seu nome"
-                    required
-                >
+    <section id="resultado"></section>
 
-                <input
-                    type="email"
-                    id="email"
-                    placeholder="Seu e-mail"
-                    required
-                >
+  </main>
 
-                <textarea
-                    id="mensagem"
-                    placeholder="Sua mensagem"
-                    required
-                ></textarea>
-
-                <button type="submit">Enviar</button>
-            </form>
-
-            <p id="resultado"></p>
-        </section>
-
-    </main>
-
-    <footer>
-        <p>© 2026 TechFuture - Todos os direitos reservados.</p>
-    </footer>
-
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 
 </body>
 </html>
